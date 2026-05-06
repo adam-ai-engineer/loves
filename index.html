@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam ❤️ Loujain</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:black;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* PASSWORD */
+#gate{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,0.92);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+    backdrop-filter:blur(10px);
+}
+
+.box{
+    text-align:center;
+    padding:30px;
+    background:rgba(255,255,255,.05);
+    border-radius:20px;
+    backdrop-filter:blur(12px);
+}
+
+.box h2{
+    margin-bottom:15px;
+    color:#ffd4e6;
+}
+
+input{
+    padding:12px 14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    width:230px;
+}
+
+button{
+    margin-top:12px;
+    padding:11px 22px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(45deg,#ff4d88,#7ecbff);
+}
+
+/* CANVAS */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1;
+}
+
+/* HERO */
+.hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    z-index:2;
+    padding:20px;
+}
+
+.hero h1{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(54px,10vw,90px);
+    animation:fade 2s ease;
+    text-shadow:0 0 25px rgba(255,105,180,.35);
+}
+
+.hero p{
+    margin-top:10px;
+    opacity:.85;
+    font-size:clamp(15px,2vw,20px);
+}
+
+/* FLOATING LOVE TEXT */
+.love-text{
+    position:absolute;
+    font-size:18px;
+    opacity:0;
+    animation:floatText 6s linear forwards;
+    color:#ff8fb6;
+    z-index:2;
+    pointer-events:none;
+}
+
+/* BOTTOM MESSAGE */
+.message{
+    position:absolute;
+    bottom:45px;
+    width:100%;
+    text-align:center;
+    opacity:.82;
+    font-size:18px;
+    z-index:2;
+}
+
+/* SECTION */
+#love-section{
+    position:relative;
+    z-index:3;
+    padding:120px 20px 100px;
+    text-align:center;
+}
+
+.title{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(42px,7vw,70px);
+    margin-bottom:22px;
+}
+
+.love-msg{
+    max-width:720px;
+    margin:0 auto 55px;
+    color:#ffd7e7;
+    line-height:1.9;
+    font-size:clamp(15px,2vw,18px);
+}
+
+/* REVEAL */
+.reveal{
+    opacity:0;
+    transform:translateY(45px);
+    transition:1s ease;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* GALLERY */
+.gallery{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;
+}
+
+.photo{
+    position:relative;
+    overflow:hidden;
+    border-radius:22px;
+    cursor:pointer;
+}
+
+.gallery img{
+    width:100%;
+    display:block;
+    border-radius:22px;
+    transition:.45s ease;
+}
+
+.photo:hover img{
+    transform:scale(1.09);
+    box-shadow:0 0 28px rgba(255,105,180,.55);
+}
+
+.photo::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(255,105,180,.12), transparent);
+    opacity:0;
+    transition:.35s;
+}
+
+.photo:hover::after{
+    opacity:1;
+}
+
+/* SMALL HEARTS ON HOVER */
+.hover-heart{
+    position:absolute;
+    color:#ff7cb1;
+    font-size:16px;
+    pointer-events:none;
+    animation:miniHeart 1s linear forwards;
+    z-index:5;
+}
+
+/* LIGHTBOX */
+#lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    padding:20px;
+}
+
+#lightbox img{
+    max-width:92%;
+    max-height:88vh;
+    border-radius:18px;
+    box-shadow:0 0 40px rgba(255,255,255,.08);
+}
+
+/* FOOTER */
+footer{
+    position:relative;
+    z-index:3;
+    text-align:center;
+    padding:25px 15px 50px;
+    opacity:.8;
+}
+
+/* ANIMS */
+@keyframes fade{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes floatText{
+    0%{transform:translateY(90px);opacity:0}
+    20%{opacity:1}
+    80%{opacity:1}
+    100%{transform:translateY(-280px);opacity:0}
+}
+
+@keyframes miniHeart{
+    0%{opacity:1;transform:translateY(0) scale(.8)}
+    100%{opacity:0;transform:translateY(-40px) scale(1.4)}
+}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD -->
+<div id="gate">
+    <div class="box">
+        <h2>Enter the day our story began ❤️</h2>
+        <input id="pass" placeholder="The day we met">
+        <br>
+        <button onclick="checkPass()">Enter</button>
+        <p id="error" style="margin-top:10px;color:#ffb6c8;"></p>
+    </div>
+</div>
+
+<!-- CANVAS -->
+<canvas id="canvas"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <h1>Adam ❤️ Loujain</h1>
+        <p>Our Story Begins</p>
+    </div>
+</section>
+
+<div class="message">
+    Forever & Always 💙💖
+</div>
+
+<!-- 👇 ضيف الجزء ده فقط تحت message في كودك القديم -->
+<div class="love-counter">
+    <h2>Our Love Counter 💞</h2>
+    <p id="counter"></p>
+</div>
+
+<style>
+/* LOVE COUNTER */
+.love-counter{
+    position:relative;
+    z-index:3;
+    text-align:center;
+    margin-top:80px;
+    font-size:20px;
+    color:#ffcce0;
+}
+
+.love-counter h2{
+    font-family:'Great Vibes',cursive;
+    font-size:42px;
+    margin-bottom:10px;
+}
+</style>
+
+<script>
+// LOVE COUNTER
+function updateCounter(){
+    const startDate = new Date("2025-06-02T00:00:00");
+    const now = new Date();
+
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const minutes = Math.floor((diff / (1000*60)) % 60);
+
+    document.getElementById("counter").innerText =
+        days + " days 💖 " + hours + " hours 💙 " + minutes + " minutes ❤️";
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+</script>
+
+<!-- LOVE SECTION -->
+<section id="love-section">
+
+    <h2 class="title reveal">To Loujain 💖</h2>
+
+    <p class="love-msg reveal">
+        From the very first moment, something changed in my world.
+        You became the calm in my chaos, the smile I wait for,
+        and the feeling I never want to lose.
+        Every memory with you feels softer, brighter, and more alive.
+        If love had a name in my life, it would always be you. ❤️
+    </p>
+
+    <div class="gallery">
+        <div class="photo reveal">
+            <img src="4.jpg.jpeg">
+        </div>
+
+        <div class="photo reveal">
+            <img src="hero.jpg.jpeg">
+        </div>
+
+        <div class="photo reveal">
+            <img src="photo1.jpg.jpeg">
+        </div>
+
+        <div class="photo reveal">
+            <img src="photo2.jpg.jpeg">
+        </div>
+    </div>
+</section>
+
+<footer>
+    Made with love for Loujain ❤️
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+    <img src="" alt="">
+</div>
+
+<script>
+// PASSWORD
+function checkPass(){
+    const pass = document.getElementById("pass").value.trim();
+    if(pass === "2/6/2025"){
+        document.getElementById("gate").style.display = "none";
+        document.body.style.overflowY = "auto";
+    }else{
+        document.getElementById("error").innerText = "Wrong date ❤️";
+    }
+}
+
+// disable scroll until enter
+document.body.style.overflow = "hidden";
+
+// CANVAS HEARTS
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas(){
+    canvas.width = window.innerWidth;
+    canvas.height = document.body.scrollHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+const hearts = [];
+
+for(let i=0;i<70;i++){
+    hearts.push({
+        x:Math.random()*window.innerWidth,
+        y:Math.random()*window.innerHeight,
+        size:Math.random()*14+8,
+        speed:Math.random()*0.8+0.3
+    });
+}
+
+function drawHeart(x,y,size){
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.bezierCurveTo(x-size,y-size,x-size*2,y+size,x,y+size*2);
+    ctx.bezierCurveTo(x+size*2,y+size,x+size,y-size,x,y);
+    ctx.fillStyle="rgba(255,105,180,.55)";
+    ctx.fill();
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    hearts.forEach(h=>{
+        drawHeart(h.x,h.y,h.size);
+        h.y -= h.speed;
+
+        if(h.y < -40){
+            h.y = window.innerHeight + 40 + window.scrollY;
+            h.x = Math.random()*window.innerWidth;
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+
+// FLOATING LOVE TEXT
+const texts = [
+    "I Love You ❤️",
+    "Forever 💖",
+    "Always Yours 💞",
+    "My Heart 💙"
+];
+
+setInterval(()=>{
+    const el = document.createElement("div");
+    el.className = "love-text";
+    el.innerText = texts[Math.floor(Math.random()*texts.length)];
+    el.style.left = Math.random()*85 + "%";
+    el.style.top = (window.scrollY + window.innerHeight * 0.7) + "px";
+    document.body.appendChild(el);
+
+    setTimeout(()=>el.remove(),6000);
+},1700);
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll(".reveal");
+
+function revealOnScroll(){
+    const trigger = window.innerHeight - 80;
+
+    reveals.forEach(el=>{
+        if(el.getBoundingClientRect().top < trigger){
+            el.classList.add("show");
+        }
+    });
+}
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+
+// LIGHTBOX
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = lightbox.querySelector("img");
+
+document.querySelectorAll(".gallery img").forEach(img=>{
+    img.addEventListener("click",()=>{
+        lightbox.style.display = "flex";
+        lightboxImg.src = img.src;
+    });
+});
+
+lightbox.addEventListener("click",()=>{
+    lightbox.style.display = "none";
+});
+
+// HOVER HEARTS
+document.querySelectorAll(".photo").forEach(photo=>{
+    photo.addEventListener("mousemove",(e)=>{
+        if(Math.random() > 0.85){
+            const heart = document.createElement("div");
+            heart.className = "hover-heart";
+            heart.innerText = "❤";
+
+            const rect = photo.getBoundingClientRect();
+
+            heart.style.left = (e.clientX - rect.left) + "px";
+            heart.style.top = (e.clientY - rect.top) + "px";
+
+            photo.appendChild(heart);
+
+            setTimeout(()=>heart.remove(),1000);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
